@@ -1,0 +1,205 @@
+/* Emberfall Duel — title, victory, defeat and help overlays. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(7, 24, 20, 0.78), rgba(3, 8, 12, 0.94));
+  backdrop-filter: blur(2px);
+}
+.overlay.visible { display: flex; }
+
+.title-inner {
+  text-align: center;
+  max-width: 1120px;
+  padding: 10px 30px;
+}
+
+.title-kicker {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #2fe6b0;
+}
+
+.game-logo {
+  margin: 2px 0 4px;
+  font-size: 76px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ffb454;
+  text-shadow: 0 4px 0 #7c2d12, 0 10px 34px rgba(255, 122, 47, 0.55);
+}
+.game-logo span { color: #f4ead8; letter-spacing: 14px; }
+
+.title-tagline {
+  margin: 6px auto 12px;
+  max-width: 780px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #efe3c8;
+}
+.title-tagline b { color: #ffd166; }
+
+.showcase-cards {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.showcase-cards .card {
+  width: 128px;
+  height: 188px;
+  transform: rotate(-2deg);
+}
+.showcase-cards .card-stats { flex-wrap: nowrap; }
+.showcase-cards .card-cost { top: 34px; }
+.showcase-cards .card:nth-child(2) { transform: rotate(1.6deg) translateY(5px); }
+.showcase-cards .card:nth-child(3) { transform: rotate(-1.2deg); }
+.showcase-cards .card:nth-child(4) { transform: rotate(2.2deg) translateY(5px); }
+.showcase-cards .card-art { height: 58px; }
+.showcase-cards .card-art .glyph { width: 44px; height: 44px; }
+.showcase-cards .card-name { font-size: 14.5px; padding-right: 2px; }
+.showcase-cards .card-text { font-size: 11.5px; padding-top: 5px; }
+.showcase-cards .pill { font-size: 11px; padding: 2.5px 5px; white-space: nowrap; }
+
+.picker-label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3.4px;
+  color: #cbbd9d;
+  margin: 8px 0 7px;
+}
+
+.relic-row, .difficulty-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.relic, .difficulty {
+  font: inherit;
+  cursor: pointer;
+  color: #f4ead8;
+  background: rgba(10, 20, 32, 0.88);
+  border: 2px solid rgba(255, 209, 102, 0.35);
+  border-radius: 14px;
+  padding: 9px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 238px;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+.relic b, .difficulty b { font-size: 17px; letter-spacing: 0.4px; }
+.relic span, .difficulty span { font-size: 13px; color: #d8c9a8; line-height: 1.35; }
+.relic-glyph { width: 26px; height: 26px; }
+.relic:hover, .difficulty:hover { transform: translateY(-2px); }
+.relic.picked, .difficulty.picked {
+  border-color: #ffd166;
+  background: linear-gradient(160deg, rgba(124, 45, 18, 0.92), rgba(40, 22, 8, 0.92));
+  box-shadow: 0 0 18px rgba(255, 170, 60, 0.45);
+}
+.difficulty { min-width: 238px; padding: 7px 16px; }
+
+.start-button {
+  font: inherit;
+  margin-top: 16px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #2a1503;
+  background: linear-gradient(180deg, #ffd166, #f59e0b);
+  border: 3px solid #fff3d6;
+  border-radius: 16px;
+  padding: 15px 44px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 158, 11, 0.4);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.start-button:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.07); }
+
+.title-controls {
+  margin-top: 11px;
+  font-size: 13.5px;
+  letter-spacing: 0.8px;
+  color: rgba(244, 234, 216, 0.68);
+}
+
+/* ---- end screens ---- */
+
+.end-inner {
+  text-align: center;
+  background: linear-gradient(165deg, rgba(16, 26, 42, 0.96), rgba(8, 14, 24, 0.96));
+  border: 3px solid rgba(255, 209, 102, 0.6);
+  border-radius: 26px;
+  padding: 30px 58px 34px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  max-width: 860px;
+}
+
+.end-rank { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rank-letter {
+  font-size: 86px;
+  line-height: 1;
+  font-weight: 900;
+  color: #ffd166;
+  text-shadow: 0 5px 0 #92400e, 0 0 42px rgba(255, 190, 60, 0.7);
+}
+.rank-letter.lost { color: #b78bff; text-shadow: 0 5px 0 #2b1a4d, 0 0 42px rgba(139, 92, 246, 0.7); }
+.rank-label { font-size: 13px; font-weight: 900; letter-spacing: 4.4px; color: #cbbd9d; }
+
+.end-title {
+  margin: 8px 0 4px;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 8px;
+}
+.end-title.won { color: #4ade80; text-shadow: 0 4px 0 #14532d, 0 0 40px rgba(74, 222, 128, 0.55); }
+.end-title.lost { color: #f87171; text-shadow: 0 4px 0 #450a0a, 0 0 40px rgba(248, 113, 113, 0.5); }
+
+.end-subtitle { font-size: 19px; color: #efe3c8; margin: 4px 0 20px; }
+
+.end-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.stat {
+  background: rgba(255, 248, 234, 0.07);
+  border: 1.5px solid rgba(255, 209, 102, 0.3);
+  border-radius: 14px;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stat b { font-size: 30px; font-weight: 900; color: #ffe9bd; }
+.stat span { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #cbbd9d; }
+
+.end-buttons { display: flex; gap: 14px; justify-content: center; align-items: center; }
+.end-buttons .start-button { margin-top: 16px; }
+.end-buttons .tool-button.big { margin-top: 16px; padding: 17px 26px; }
+
+/* ---- help ---- */
+
+.help-overlay { z-index: 30; }
+.help-inner {
+  max-width: 720px;
+  background: linear-gradient(165deg, rgba(16, 26, 42, 0.98), rgba(8, 14, 24, 0.98));
+  border: 3px solid rgba(255, 209, 102, 0.55);
+  border-radius: 24px;
+  padding: 28px 42px 32px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+}
+.help-inner h2 { margin: 0 0 14px; font-size: 32px; letter-spacing: 0.6px; color: #ffd166; }
+.help-inner ul { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; color: #efe3c8; }
+.help-inner li { margin-bottom: 9px; }
+.help-inner b { color: #fff3d6; }
+.help-inner .start-button { font-size: 19px; padding: 12px 30px; }

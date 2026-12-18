@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card duel against the Storm Warden</title>
+<link rel="stylesheet" href="./css/table.css">
+<link rel="stylesheet" href="./css/cards.css">
+<link rel="stylesheet" href="./css/screens.css">
+</head>
+<body>
+<canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+<main id="table" aria-label="Emberfall Duel card table">
+  <section class="top-row">
+    <div id="warden-panel" class="panel warden"></div>
+    <div id="warden-hand" class="warden-hand" aria-label="The Warden's hand, face down"></div>
+    <div id="intent-box" class="intent-box"></div>
+  </section>
+
+  <section class="mid-row">
+    <aside id="log-box" class="log-box"></aside>
+    <div class="battlefield">
+      <div id="warden-field" class="field-row"></div>
+      <div class="versus-line">
+        <span class="versus-rule"></span>
+        <span id="turn-banner" class="turn-banner">YOUR TURN</span>
+        <span class="versus-rule"></span>
+      </div>
+      <div id="your-field" class="field-row"></div>
+    </div>
+    <aside class="side-tools">
+      <div id="piles-box" class="piles-box"></div>
+      <button id="help-button" class="tool-button" type="button">HOW TO PLAY (H)</button>
+      <button id="mute-button" class="tool-button" type="button">SOUND ON (M)</button>
+    </aside>
+  </section>
+
+  <section class="bottom-row">
+    <div class="you-side">
+      <div id="you-panel" class="panel you"></div>
+      <div id="energy-box" class="energy-box"></div>
+    </div>
+    <div id="your-hand" class="your-hand" aria-label="Your hand. Click a card or press its number to play it."></div>
+    <div class="controls">
+      <button id="end-turn" class="end-turn" type="button">END TURN ▸</button>
+      <div class="controls-hint">Click a card or press 1–7<br>Space ends the turn</div>
+    </div>
+  </section>
+</main>
+
+<div id="banner" class="banner" aria-live="polite"></div>
+
+<section id="title-screen" class="overlay title-screen">
+  <div class="title-inner">
+    <div class="title-kicker">A DUEL OF FOUR SUITS</div>
+    <h1 class="game-logo">EMBERFALL <span>DUEL</span></h1>
+    <p class="title-tagline">Chain one suit for <b>Resonance +3</b>. Read the Warden's intent.
+      Guard the strike you can see coming — then burn him down.</p>
+    <div id="showcase-cards" class="showcase-cards"></div>
+    <div class="picker-label">CHOOSE YOUR RELIC</div>
+    <div id="relic-row" class="relic-row"></div>
+    <div class="picker-label">DIFFICULTY</div>
+    <div id="difficulty-row" class="difficulty-row"></div>
+    <button id="start-duel" class="start-button" type="button">START THE DUEL ▸</button>
+    <div class="title-controls">Mouse or keys 1–7 play a card · Space ends turn · H help · M mute</div>
+  </div>
+</section>
+
+<section id="end-screen" class="overlay end-screen">
+  <div class="end-inner">
+    <div id="end-rank" class="end-rank"></div>
+    <h2 id="end-title" class="end-title">VICTORY</h2>
+    <p id="end-subtitle" class="end-subtitle"></p>
+    <div id="end-stats" class="end-stats"></div>
+    <div class="end-buttons">
+      <button id="again-button" class="start-button" type="button">DUEL AGAIN ▸</button>
+      <button id="title-button" class="tool-button big" type="button">TITLE SCREEN</button>
+    </div>
+  </div>
+</section>
+
+<section id="help-overlay" class="overlay help-overlay">
+  <div class="help-inner">
+    <h2>How to play Emberfall Duel</h2>
+    <ul>
+      <li><b>Goal:</b> bring the Storm Warden to 0 HP before he does the same to you.</li>
+      <li><b>Energy:</b> cards cost 1–3. You refill each turn and gain a point every two turns, up to 5.</li>
+      <li><b>Resonance:</b> play two cards of the same suit in a row and the second hits or guards for +3. Chain longer, shine brighter.</li>
+      <li><b>Intent:</b> the Warden telegraphs his next turn. If he strikes for 13, guard or heal now — he really will.</li>
+      <li><b>Burn</b> ticks at the start of the victim's turn. <b>Chill</b> steals energy. <b>Shield</b> soaks damage, then halves at dawn. <b>Pierce</b> ignores shield.</li>
+      <li><b>Perfect spend:</b> end a turn on exactly 0 energy to show off in the log.</li>
+      <li>Click a card or press <b>1–7</b>. <b>Space</b> ends the turn. <b>M</b> mutes. <b>H</b> closes this.</li>
+    </ul>
+    <button id="help-close" class="start-button" type="button">BACK TO THE TABLE</button>
+  </div>
+</section>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
